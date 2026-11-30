@@ -66,14 +66,25 @@ async function parse(
 	dir: string,
 	name: string,
 ): Promise<HTML.CHILDREN> {
+	const nameSimple = name.replace(".txt", "").replace(".dir", "");
 	return HTML.html(
 		"div",
 		HTML.html(
 			`h2 id=${i + ""}`,
 			HTML.htmlAttr`a href=#${i + ""}`("#"),
 			" ",
-			name.replace(".txt", ""),
+			nameSimple,
+			" ",
 		),
+		name.endsWith(".dir")
+			? HTML
+				.htmlAttr`a href=https://pv.naube.fr/file/${dir}/${nameSimple}`(
+					"fichiers ~>",
+				)
+			: HTML
+				.htmlAttr`a href=https://pv.naube.fr/file/${dir}/${nameSimple}.pdf`(
+					"PDF ~>",
+				),
 		(await Deno.readTextFile(dir + "/" + name)).split(/\r?\n/).map(
 			(line) => {
 				if (line == "") return "";

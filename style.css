@@ -30,10 +30,10 @@ h1 {
 }
 
 h2 {
-	background: #212320;
-	color: white;
 	display: table;
 	padding: 1ex 2ex;
+	background: #212320;
+	color: white;
 }
 
 aside {
