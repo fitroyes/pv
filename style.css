@@ -6,37 +6,39 @@ body {
 	margin: 2ex;
 }
 
-h1 {
-	background: black;
-	color: white;
-	display: table;
-	padding: 1ex 2ex;
-}
-
 @media screen and (min-width: 100ex) {
 	body {
 		grid-template-columns: 1fr 4fr;
 	}
 
-	header {
+	h1 {
 		grid-column: 1 / 3;
+	}
+
+	main>div:first-child>h2 {
+		margin-top: 0;
 	}
 }
 
-header {
-	background: #f9c900;
+h1 {
+	background: #4C0297;
+	color: #FFFCF4;
 	font-size: 500%;
 	font-weight: bold;
+	margin: 0;
 	padding: 1ex;
 }
 
-aside {
-	background: #2e9959;
+h2 {
+	background: #212320;
+	color: white;
+	display: table;
+	padding: 1ex 2ex;
 }
 
-main {
-	border-left: solid 1ex #212320;
-	padding-left: 2ex;
+aside {
+	background: #4C0297;
+	color: #FFFCF4;
 }
 
 a {
@@ -68,6 +70,17 @@ div {
 	h1 {
 		color: black;
 		background: white;
+		border-bottom: dashed .3ex;
+		padding: 0 0 1ex;
+
+		a {
+			display: none;
+		}
+	}
+
+	h2 {
+		background: none;
+		color: black;
 		border: solid .3ex;
 	}
 
@@ -91,7 +104,11 @@ div {
 		display: block;
 
 		&[data-v="true"] {
-			background: #f9c900;
+			background: #D1271C;
+		}
+
+		&:hover {
+			background: #3885f4;
 		}
 	}
 }

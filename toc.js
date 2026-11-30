@@ -5,13 +5,13 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 toc.children[0].innerText = "";
-document.querySelectorAll("h1").forEach((h1) => {
-	const h = h1.innerText.slice(2),
+document.querySelectorAll("h2").forEach((h2) => {
+	const h = h2.innerText.slice(2),
 		a = document.createElement("a");
 	a.className = "toc";
-	a.href = "#" + h1.id;
+	a.href = "#" + h2.id;
 	a.innerText = h;
 	toc.children[0].append(a);
-	h1.parentNode.a = a;
-	observer.observe(h1.parentNode);
+	h2.parentNode.a = a;
+	observer.observe(h2.parentNode);
 });

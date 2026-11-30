@@ -36,7 +36,7 @@ for await (const { name: dir, isDirectory } of Deno.readDir(".")) {
 			),
 			HTML.html(
 				"body.withAside",
-				HTML.html("header", HTML.htmlAttr`a href=.`("<-"), " ", dir),
+				HTML.html("h1", HTML.htmlAttr`a href=.`("<-"), " ", dir),
 				HTML.html(
 					"aside id=toc",
 					HTML.html(
@@ -69,7 +69,7 @@ async function parse(
 	return HTML.html(
 		"div",
 		HTML.html(
-			`h1 id=${i + ""}`,
+			`h2 id=${i + ""}`,
 			HTML.htmlAttr`a href=#${i + ""}`("#"),
 			" ",
 			name.replace(".txt", ""),
@@ -77,8 +77,8 @@ async function parse(
 		(await Deno.readTextFile(dir + "/" + name)).split(/\r?\n/).map(
 			(line) => {
 				if (line == "") return "";
-				else if (line.startsWith("===")) {
-					return HTML.html("h2", line.slice(3).trim());
+				else if (line.startsWith("==")) {
+					return HTML.html("h3", line.replace(/^=+ +/, "").trim());
 				} else {
 					const [_, tag = "", rest = ""] =
 						line.match(/(\S+)\s+(.*)/) ?? [];
@@ -109,13 +109,16 @@ Deno.writeTextFile(
 		),
 		HTML.html(
 			"body",
-			HTML.html("header", " Index des PV"),
+			HTML.html("h1", " Index des PV"),
 			HTML.html(
 				"aside",
 				dirs.map((dir) => HTML.htmlAttr`a.toc href="${dir}.html"`(dir)),
 			),
 			HTML.html(
 				"main",
+				HTML.htmlAttr`a href=..`("[Accueil]"),
+				HTML.html("br"),
+				HTML.html("br"),
 				(await Deno.readTextFile("README.md")).split("\n").map((line) =>
 					HTML.html("div", line)
 				),
