@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang=fr>
+
+<head>
+	<meta charset=utf-8>
+	<meta name=viewport content="width=device-width,initial-scale=1">
+	<title>Redirection</title>
+</head>
+
+<body>
+	<a href="https://pv.naube.fr/list/">redirection</a>
+	<script>
+		location = "https://pv.naube.fr/list/" + location.pathname.replace("/pv/", "")
+	</script>
