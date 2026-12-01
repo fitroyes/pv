@@ -1,9 +1,0 @@
-0A Désignation du secrétaire, des assesseurs et des auxiliaires de séance
-0B Approbation du procès-verbal de la séance du 13 février 2026
-
-01 Élection du Président
-02 Composition du Bureau
-03 Élection des Vice-présidents
-04 Délégation d'attributions du conseil syndical au Président
-05 Personnel du Pôle Métropolitain - Mesures diverses
-06 Société Publique Locale SPL-XDEMAT – Réunion de l’assemblée générale sur la répartition du capital social
